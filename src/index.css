@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #050b14;
+    --bg-secondary: #071322;
+    --bg-sidebar: #06101d;
+    --bg-panel: #0b1728;
+    --bg-elevated: #101f34;
+    --border-color: rgba(90, 150, 220, 0.16);
+    --border-color-hover: rgba(59, 156, 255, 0.35);
+    
+    --color-primary-blue: #1677ff;
+    --color-bright-blue: #3b9cff;
+    --color-cyan-accent: #22d3ee;
+    --color-success: #16c784;
+    --color-warning: #f5b942;
+    --color-danger: #ff4d5f;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+  }
+
+  .light {
+    --bg-primary: #f4f7fb;
+    --bg-secondary: #e2e8f0;
+    --bg-sidebar: #0f172a; /* Keep dark sidebar for command aesthetic or clean dark accents */
+    --bg-panel: #ffffff;
+    --bg-elevated: #f8fafc;
+    --border-color: rgba(148, 163, 184, 0.25);
+    --border-color-hover: rgba(22, 119, 255, 0.4);
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+  }
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Custom Grid Overlay Background */
+.command-center-bg {
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(22, 119, 255, 0.15), transparent 70%),
+    radial-gradient(circle at 90% 90%, rgba(34, 211, 238, 0.08), transparent 50%),
+    linear-gradient(to right, rgba(90, 150, 220, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90, 150, 220, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Subtle Blue Glow Utility */
+.glow-blue-sm {
+  box-shadow: 0 0 15px -3px rgba(22, 119, 255, 0.25);
+}
+
+.glow-blue-md {
+  box-shadow: 0 0 25px -2px rgba(22, 119, 255, 0.35);
+}
+
+.glow-cyan-sm {
+  box-shadow: 0 0 15px -3px rgba(34, 211, 238, 0.25);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(6, 16, 29, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(90, 150, 220, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 156, 255, 0.5);
+}
+
+/* Glass & Panel styling */
+.wt-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wt-panel:hover {
+  border-color: var(--border-color-hover);
+}
+
+.wt-panel-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+}
+
+/* Font Tabular Numbers for Metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Scanning Beam Animation for Admin Lock */
+@keyframes wtScan {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(100%); }
+  100% { transform: translateY(-100%); }
+}
+
+.animate-scan-line {
+  animation: wtScan 3s ease-in-out infinite;
+}
